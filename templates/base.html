@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AfroFuture Kitchen — Cuisine Camerounaise{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Restaurant AfroFuture Kitchen — Cuisine camerounaise authentique et raffinée.{% endblock %}">
+
+  <!-- Fonts Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS Principal -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar {% block nav_class %}{% endblock %}">
+    <a href="{% url 'home' %}" class="nav-logo">
+      <div class="nav-logo-text">
+        AfroFuture<br>
+        Kitchen
+        <span>Cameroonian Cuisine</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="{% url 'home' %}" {% if page == 'home' %}class="active"{% endif %}>Accueil</a></li>
+      <li><a href="{% url 'menu' %}" {% if page == 'menu' %}class="active"{% endif %}>Menu</a></li>
+      <li><a href="{% url 'contact' %}" {% if page == 'contact' %}class="active"{% endif %}>Contact</a></li>
+      <li><a href="{% url 'reservation' %}" class="btn-reserve-nav">Réserver</a></li>
+    </ul>
+
+    <button class="hamburger" aria-label="Menu" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- ===== MESSAGES DJANGO ===== -->
+  {% if messages %}
+  <div class="messages-container">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- ===== CONTENU PRINCIPAL ===== -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-text">AfroFuture <span>Kitchen</span></div>
+        <p>Une cuisine camerounaise authentique, réinterprétée avec une touche contemporaine. Chaque plat raconte une histoire, chaque saveur vous transporte.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="{% url 'home' %}">Accueil</a></li>
+          <li><a href="{% url 'menu' %}">Notre menu</a></li>
+          <li><a href="{% url 'reservation' %}">Réserver une table</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Horaires</h4>
+        <ul>
+          <li>Lundi — Fermé</li>
+          <li>Mar–Ven : 12h–22h</li>
+          <li>Sam–Dim : 11h–23h</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Nous trouver</h4>
+        <ul>
+          <li>Bastos, Yaoundé</li>
+          <li>Cameroun</li>
+          <li><a href="tel:+237600000000">+237 6XX XXX XXX</a></li>
+          <li><a href="mailto:contact@afrofuture.cm">contact@afrofuture.cm</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {% now "Y" %} AfroFuture Kitchen. Tous droits réservés.</p>
+      <p style="color: rgba(255,255,255,0.3); font-size: 0.7rem;">Développé avec Django &amp; MySQL</p>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+
+</body>
+</html> 

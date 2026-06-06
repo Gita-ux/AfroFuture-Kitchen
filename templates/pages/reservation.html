@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Réservation — AfroFuture Kitchen{% endblock %}
+{% block nav_class %}opaque{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <span class="section-label">Table pour vous</span>
+    <h1>Réserver une <em>table</em></h1>
+    <p>Nous confirmons votre réservation par téléphone sous 2h.</p>
+  </div>
+</div>
+
+<section class="section" style="background:var(--cream);">
+  <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:4rem; align-items:start; max-width:1100px; margin:0 auto;">
+
+    <!-- Infos pratiques -->
+    <div>
+      <h2 class="section-title fade-up" style="font-size:2rem; margin-bottom:2rem;">
+        Informations <em>pratiques</em>
+      </h2>
+
+      <div style="display:flex; flex-direction:column; gap:1.25rem;">
+        <div class="contact-card fade-up">
+          <div class="contact-icon">📍</div>
+          <div>
+            <p class="contact-label">Adresse</p>
+            <p class="contact-value">Quartier Bastos, Yaoundé<br>Cameroun</p>
+          </div>
+        </div>
+        <div class="contact-card fade-up">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <p class="contact-label">Horaires</p>
+            <p class="contact-value">Mar–Ven : 12h00 – 22h00<br>Sam–Dim : 11h00 – 23h00<br><span style="color:var(--danger); font-size:0.8rem;">Lundi : Fermé</span></p>
+          </div>
+        </div>
+        <div class="contact-card fade-up">
+          <div class="contact-icon">📞</div>
+          <div>
+            <p class="contact-label">Téléphone</p>
+            <p class="contact-value"><a href="tel:+237600000000" style="color:var(--primary);">+237 6XX XXX XXX</a></p>
+          </div>
+        </div>
+        <div class="contact-card fade-up">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <p class="contact-label">WhatsApp</p>
+            <p class="contact-value"><a href="https://wa.me/237600000000" style="color:var(--primary);">Réserver par WhatsApp</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem; background:var(--primary); border-radius:var(--radius-lg); padding:1.5rem;" class="fade-up">
+        <p style="color:var(--accent); font-size:0.7rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.5rem;">Événements privés</p>
+        <p style="color:rgba(255,255,255,0.8); font-size:0.9rem; line-height:1.7; font-weight:300;">
+          Pour les anniversaires, baptêmes, réceptions d'entreprise ou toute autre occasion, 
+          contactez-nous directement pour un devis personnalisé.
+        </p>
+      </div>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="form-section fade-up">
+      <h3 style="font-family:var(--font-display); font-size:1.5rem; margin-bottom:1.5rem; color:var(--dark);">
+        Votre réservation
+      </h3>
+
+      <div class="form-success" id="form-success"></div>
+
+      <form id="reservation-form" action="{% url 'reservation' %}" method="POST" novalidate>
+        {% csrf_token %}
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="{{ form.nom.id_for_label }}">Nom complet *</label>
+            {{ form.nom }}
+            {% if form.nom.errors %}
+              {% for error in form.nom.errors %}
+                <p class="form-error">{{ error }}</p>
+              {% endfor %}
+            {% endif %}
+          </div>
+
+          <div class="form-group">
+            <label for="{{ form.telephone.id_for_label }}">Téléphone *</label>
+            {{ form.telephone }}
+            {% if form.telephone.errors %}
+              {% for error in form.telephone.errors %}
+                <p class="form-error">{{ error }}</p>
+              {% endfor %}
+            {% endif %}
+          </div>
+
+          <div class="form-group full">
+            <label for="{{ form.email.id_for_label }}">Email (optionnel)</label>
+            {{ form.email }}
+          </div>
+
+          <div class="form-group">
+            <label for="{{ form.date.id_for_label }}">Date *</label>
+            {{ form.date }}
+            {% if form.date.errors %}
+              {% for error in form.date.errors %}
+                <p class="form-error">{{ error }}</p>
+              {% endfor %}
+            {% endif %}
+          </div>
+
+          <div class="form-group">
+            <label for="{{ form.heure.id_for_label }}">Heure *</label>
+            {{ form.heure }}
+          </div>
+
+          <div class="form-group full">
+            <label for="{{ form.nombre_personnes.id_for_label }}">Nombre de personnes *</label>
+            {{ form.nombre_personnes }}
+          </div>
+
+          <div class="form-group full">
+            <label for="{{ form.message.id_for_label }}">Demandes spéciales</label>
+            {{ form.message }}
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+            Confirmer la réservation
+          </button>
+          <p style="font-size:0.75rem; color:var(--gray); text-align:center; margin-top:0.75rem;">
+            Nous vous recontactons par téléphone pour confirmer dans les 2 heures.
+          </p>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

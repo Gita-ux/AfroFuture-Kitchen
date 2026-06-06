@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact — AfroFuture Kitchen{% endblock %}
+{% block nav_class %}opaque{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <span class="section-label">Parlons-nous</span>
+    <h1>Nous <em>contacter</em></h1>
+    <p>Une question, un événement ou une demande spéciale ? Écrivez-nous.</p>
+  </div>
+</div>
+
+<section class="section" style="background:var(--cream);">
+  <div style="max-width:900px; margin:0 auto;">
+
+    <!-- Cartes d'info -->
+    <div class="contact-info-grid">
+      <div class="contact-card fade-up">
+        <div class="contact-icon">📍</div>
+        <div>
+          <p class="contact-label">Adresse</p>
+          <p class="contact-value">Quartier Bastos<br>Yaoundé, Cameroun</p>
+        </div>
+      </div>
+      <div class="contact-card fade-up">
+        <div class="contact-icon">📞</div>
+        <div>
+          <p class="contact-label">Téléphone</p>
+          <p class="contact-value"><a href="tel:+237600000000" style="color:var(--primary);">+237 6XX XXX XXX</a></p>
+        </div>
+      </div>
+      <div class="contact-card fade-up">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <p class="contact-label">Email</p>
+          <p class="contact-value"><a href="mailto:contact@afrofuture.cm" style="color:var(--primary);">contact@afrofuture.cm</a></p>
+        </div>
+      </div>
+      <div class="contact-card fade-up">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <p class="contact-label">Horaires</p>
+          <p class="contact-value">Mar–Ven 12h–22h<br>Sam–Dim 11h–23h</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulaire de contact -->
+    <div class="form-section fade-up">
+      <h3 style="font-family:var(--font-display); font-size:1.5rem; margin-bottom:1.5rem;">
+        Envoyer un <em>message</em>
+      </h3>
+
+      <form id="contact-form" action="{% url 'contact' %}" method="POST" novalidate>
+        {% csrf_token %}
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="{{ form.nom.id_for_label }}">Nom complet *</label>
+            {{ form.nom }}
+            {% if form.nom.errors %}{% for e in form.nom.errors %}<p class="form-error">{{ e }}</p>{% endfor %}{% endif %}
+          </div>
+
+          <div class="form-group">
+            <label for="{{ form.email.id_for_label }}">Email *</label>
+            {{ form.email }}
+            {% if form.email.errors %}{% for e in form.email.errors %}<p class="form-error">{{ e }}</p>{% endfor %}{% endif %}
+          </div>
+
+          <div class="form-group full">
+            <label for="{{ form.sujet.id_for_label }}">Sujet *</label>
+            {{ form.sujet }}
+          </div>
+
+          <div class="form-group full">
+            <label for="{{ form.message.id_for_label }}">Message *</label>
+            {{ form.message }}
+            {% if form.message.errors %}{% for e in form.message.errors %}<p class="form-error">{{ e }}</p>{% endfor %}{% endif %}
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <button type="submit" class="btn btn-primary">
+            Envoyer le message
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

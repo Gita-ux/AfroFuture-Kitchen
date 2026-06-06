@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Menu — AfroFuture Kitchen{% endblock %}
+{% block nav_class %}opaque{% endblock %}
+
+{% block content %}
+
+<!-- ===== PAGE HERO ===== -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <span class="section-label">Notre carte</span>
+    <h1>Le <em>menu</em></h1>
+    <p>Spécialités camerounaises, cuisinées avec des produits frais et locaux.</p>
+  </div>
+</div>
+
+<!-- ===== MENU SECTION ===== -->
+<section class="section" style="background: var(--cream);">
+
+  <!-- Filtres par catégorie -->
+  <div class="filter-bar">
+    <button class="filter-btn active" data-cat="all">Tous les plats</button>
+    {% for cat in categories %}
+    <button class="filter-btn" data-cat="{{ cat.id }}">{{ cat.nom }}</button>
+    {% endfor %}
+  </div>
+
+  <!-- Grille des plats -->
+  {% if plats %}
+  <div class="plats-grid" id="plats-grid">
+    {% for plat in plats %}
+    <article class="plat-card fade-up" data-cat="{{ plat.categorie.id }}">
+      <div class="plat-card-img">
+        {% if plat.image %}
+          <img src="{{ plat.image.url }}" alt="{{ plat.nom }}" loading="lazy">
+        {% else %}
+          <div class="plat-card-img-placeholder">🍽️</div>
+        {% endif %}
+        {% if plat.est_specialite %}<span class="badge-specialite">Spécialité</span>{% endif %}
+        {% if plat.est_vegetarien %}<span class="badge-vege">Veg</span>{% endif %}
+      </div>
+      <div class="plat-card-body">
+        <p class="plat-cat">{{ plat.categorie.nom }}</p>
+        <h3 class="plat-nom">{{ plat.nom }}</h3>
+        <p class="plat-desc">{{ plat.description }}</p>
+        <div class="plat-footer">
+          <div class="plat-prix">{{ plat.prix|floatformat:0 }} <span>FCFA</span></div>
+          {% if plat.est_specialite %}
+          <span style="font-size:0.65rem; color:var(--accent); font-weight:500; letter-spacing:0.1em; text-transform:uppercase;">★ Signature</span>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  <!-- Contenu démo si BDD vide -->
+  <div class="plats-grid">
+    {% for plat in "12345678" %}
+    <article class="plat-card fade-up">
+      <div class="plat-card-img">
+        <div class="plat-card-img-placeholder">🍲</div>
+      </div>
+      <div class="plat-card-body">
+        <p class="plat-cat">Plats principaux</p>
+        <h3 class="plat-nom">Ndolé aux crevettes</h3>
+        <p class="plat-desc">Plat emblématique à base de feuilles de ndolé, crevettes fumées et arachides pilées.</p>
+        <div class="plat-footer">
+          <div class="plat-prix">3 500 <span>FCFA</span></div>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p style="text-align:center; color:var(--gray); font-size:0.85rem; margin-top:2rem;">
+    Ajoutez vos plats depuis l'interface d'administration Django.
+  </p>
+  {% endif %}
+
+</section>
+
+<!-- ===== NOTE ALLERGÈNES ===== -->
+<div style="background:var(--white); padding:2rem clamp(1.5rem, 6vw, 6rem); border-top:1px solid var(--cream-dark);">
+  <p style="font-size:0.8rem; color:var(--gray); max-width:700px; margin:0 auto; text-align:center; line-height:1.8;">
+    <strong style="color:var(--dark);">Allergènes & régimes spéciaux :</strong> 
+    Informez notre équipe de toute allergie ou intolérancealiementaire lors de votre commande ou réservation. 
+    Nous adaptons nos plats sur demande. <span style="color:var(--teal);">Veg</span> = végétarien.
+  </p>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Filtrage côté client par catégorie
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.plat-card').forEach((card, i) => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.style.transition = `opacity 0.25s ease ${i*20}ms, transform 0.25s ease ${i*20}ms`;
+      if (show) {
+        card.style.display = '';
+        requestAnimationFrame(() => { card.style.opacity='1'; card.style.transform='translateY(0)'; });
+      } else {
+        card.style.opacity = '0'; card.style.transform = 'translateY(8px)';
+        setTimeout(() => { card.style.display = 'none'; }, 250);
+      }
+    });
+  });
+});
+</script>
+{% endblock %}

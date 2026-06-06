@@ -1,0 +1,16 @@
+# Environnement virtuel
+venv/
+ENV/
+env/
+
+# Fichiers Python temporaires
+*.pyc
+__pycache__/
+*.json
+
+# Base de données locale SQLite (si jamais elle existe)
+*.sqlite3
+
+# Fichiers système
+.DS_Store
+Thumbs.db
